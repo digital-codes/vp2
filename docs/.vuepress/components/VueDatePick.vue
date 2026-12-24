@@ -5,12 +5,11 @@
   <VueDatePicker 
     v-model="theDate" 
     ref="pkr"
-    :locale="localeString" :cancelText="cancelString" :selectText="selectString"
-    :format-locale="localeObject" :format="formatString" 
-    teleport-center 
-    calendar-cell-class-name="calCell"
-    menu-class-name="calMenu"
-    input-class-name="calInput"
+    :locale="localeObject"
+    :action-row="{ selectBtnLabel: selectString, cancelBtnLabel: cancelString }"
+    :formats="{ input: formatString }" 
+    :teleport="true" centered
+    :ui="{ calendarCell: 'calCell', 'dp-menu': 'calMenu', 'dp-input': 'calInput' }"
     :dark="calDark"
   >
     <template #input-icon>
@@ -26,7 +25,8 @@
 </template>
 
 <script setup>
-  import VueDatePicker from '@vuepic/vue-datepicker';
+  // vue-datepicker >= 13 exports VueDatePicker as named export
+  import { VueDatePicker } from '@vuepic/vue-datepicker';
   import '@vuepic/vue-datepicker/dist/main.css'
   import { de } from 'date-fns/locale';
   import { enUS } from 'date-fns/locale';
@@ -75,9 +75,8 @@
   const localeObject = computed(() => {
     return lang.value == "de"?de:enUS
   })
-  const localeString = computed(() => {
-    return lang.value == "de"?"de":"en"
-  })
+  // vue-datepicker >= 14 has a single date-fns locale object prop (locale),
+  // formatLocale is gone; the BCP47 string prop of v11 no longer exists
   const formatString = computed(() => {
     return lang.value == "de"?"E dd.MM.yyyy HH:mm":"E yyyy-MM-dd HH:mm"
   })

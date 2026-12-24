@@ -21,7 +21,8 @@
 <script setup>
 import { ODropdown, ODropdownItem, OButton } from "@oruga-ui/oruga-next"
 // import Oruga theme styling
-import '@oruga-ui/theme-oruga/dist/oruga.css'
+// theme-oruga >= 0.10.0 changes to style.css
+import '@oruga-ui/theme-oruga/style.css'
 
 import { ref } from "vue";
 

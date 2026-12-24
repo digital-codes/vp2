@@ -9,14 +9,16 @@ import '@/styles/fonts.css'
 // import something from somthing
 
 // import oruga, will not work otherwise.
-// icons can be configured later
-import Oruga from "@oruga-ui/oruga-next";
+// oruga >= 0.14.0: component plugins (incl. their programmatic interfaces,
+// e.g. useOruga().notification) have to be registered explicitly now
+import { createOruga, OrugaComponentPlugins } from "@oruga-ui/oruga-next";
 // import Oruga theme styling
 // minimal or full ...
 // import '@oruga-ui/theme-oruga/dist/oruga.css'
 // import '@oruga-ui/theme-oruga/dist/oruga-full.min.css'
 // theme 0.3.0 changes to oruga.min.css
-import '@oruga-ui/theme-oruga/dist/oruga.css'
+// theme-oruga >= 0.10.0 changes to style.css
+import '@oruga-ui/theme-oruga/style.css'
 
 // oruga customization  see 
 // https://oruga-ui.com/documentation/themes
@@ -55,6 +57,8 @@ import {
   faSpinner,
   faRotate,
   faArrowsRotate,
+  faPause,
+  faPlay,
   faCalendarDays as faSolidCal,
   faUpload,
 } from "@fortawesome/free-solid-svg-icons";
@@ -87,6 +91,8 @@ library.add(faCheck,
   faSpinner,
   faRotate,
   faArrowsRotate,
+  faPause,
+  faPlay,
   faFontAwesome,
   faGithub,
   faTwitter,
@@ -115,10 +121,13 @@ export default defineClientConfig({
 
     // oruga
     // also set icons here
-    app.use(Oruga, {
-      iconPack:"fas",
-      iconComponent:"font-awesome-icon",
-    })
+    app.use(createOruga(
+      {
+        iconPack:"fas",
+        iconComponent:"font-awesome-icon",
+      },
+      OrugaComponentPlugins
+    ))
 
     // formkit
     app.use(formPlugin, formConfig(formCfg))

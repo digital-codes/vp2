@@ -30,11 +30,13 @@ export default defineComponent( {
   methods: {
     simple() {
       console.log(this.oruga,this.oruga.keys)
+      // oruga >= 0.14.0 renames: message -> content,
+      // closable -> closeable, indefinite -> infinite
       this.oruga.notification.open({
-        message:'Something happened',
-        closable: true,
+        content:'Something happened',
+        closeable: true,
         //duration: 5000,
-        indefinite: true,
+        infinite: true,
         contentClass: "note",
         })
     },

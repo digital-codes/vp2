@@ -62,6 +62,9 @@ export default defineUserConfig({
     // default theme config
     logo: "images/img.png",
     logoDark: "images/img.png",
+    // hide the right aside (outline / extras); per-page override via
+    // frontmatter aside: true|false still possible
+    aside: false,
     locales: {
       '/': {
         selectLanguageName: 'German',
@@ -173,6 +176,12 @@ export default defineUserConfig({
           alias: {
             '@': path.resolve(__dirname, './')
           }
+        },
+        // bundle theme-helper into the SSR output instead of externalizing it,
+        // so its "@temp/theme-helper/sidebar.js" import (resolved via the
+        // vuepress "@temp" alias) does not break at render time
+        ssr: {
+          noExternal: ['@vuepress/theme-helper'],
         },
         /*
              plugins: [visualizer()],

@@ -3,8 +3,9 @@ import { useRouteLocale } from 'vuepress/client'
 
 import { useThemeLocaleData } from '@vuepress/plugin-theme-data/client'
 
-// import Navbar from '@theme/VPNavbar.vue'
-import VPNavbar from '@theme/VPNavbar.vue'
+// theme-default rc.24+ uses vitepress-style components and no @theme alias:
+// direct import like in Layout.vue
+import VPNavbar from '@vuepress/theme-default/components/VPNavBar.vue'
 
 const routeLocale = useRouteLocale()
 const themeLocale = useThemeLocaleData()
