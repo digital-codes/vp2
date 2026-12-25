@@ -22,6 +22,24 @@ pre oruga o.8.2?
     "@oruga-ui/theme-oruga": "^0.2.1",
 
 
+## Oruga 0.14.x changes (oruga-next >= 0.14.8 + theme-oruga >= 0.10.0)
+
+Plugin components and their programmatic interfaces are no longer registered
+by the default export. Install the bundle explicitly in client.js:
+
+    import { createOruga, OrugaComponentPlugins } from "@oruga-ui/oruga-next"
+    app.use(createOruga(config, OrugaComponentPlugins))
+
+- programmatic notification options renamed: message -> content,
+  closable -> closeable, indefinite -> infinite
+- theme css moved: import "@oruga-ui/theme-oruga/style.css"
+  (dist/oruga.css no longer exported)
+- OPagination: v-model:current removed (use v-model), default slot prop
+  click -> onClick, prop order -> position,
+  class names o-pag__* -> o-pagination__*
+- carousel autoplay icons pause/play needed from fontawesome
+
+
 
 
 For now, don't upgrade leaflet beyond 1.8.0 !

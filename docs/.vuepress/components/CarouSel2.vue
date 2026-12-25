@@ -3,21 +3,23 @@
     <section class="pagination">
       <o-pagination
         :total="3"
-        v-model:current="current"
+        v-model="current"
         :per-page="1"
         :range-before="1"
         :range-after="1"
-        order="centered"
+        position="centered"
         size="default"
         :simple="false"
         :rounded="false"
         @change="imgChanged"
       >
         <template #default="props">
+          <!-- oruga >= 0.14.0: slot props click -> onClick, v-model is modelValue
+               (v-model:current removed), prop order -> position -->
           <o-button
-            :page="props.number"
             :disabled="props.isCurrent"
-            @click="props.click"
+            :class="['o-pagination__button', { 'o-pagination__button--current': props.isCurrent }]"
+            @click="props.onClick"
           >
             {{ labels[props.number - 1] }}
           </o-button>
@@ -98,27 +100,29 @@ const imgChanged = () => {
 </script>
 
 <style>
-.o-pag__link svg {
+/* oruga >= 0.14.0 renames o-pag__* classes to o-pagination__* */
+.o-pagination__button-previous svg,
+.o-pagination__button-next svg {
   color: var(--c-brand);
 }
-</style>
 
-<style scoped>
+/* even spacing and padding for the custom page buttons ("Gates", "Code", "Data") */
+.pagination .o-pagination__item {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0.3rem;
+  list-style: none;
+}
+
+.pagination .o-pagination__list .o-button {
+  align-items: center;
+  padding: 0.3rem 0.8rem;
+}
+
 .pagination {
   margin-bottom: 0.5rem;
   border: 1px solid var(--c-border);
   border-radius: 0.25rem;
-}
-
-.o-pag__link {
-  color: var(--c-text);
-  background-color: unset;
-  border: unset;
-}
-
-.o-pag__link--current {
-  color: var(--c-brand);
-  background-color: unset;
 }
 
 .c-slide {
